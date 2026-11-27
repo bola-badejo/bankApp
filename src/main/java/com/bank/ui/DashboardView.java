@@ -46,7 +46,10 @@ public class DashboardView {
         Button transferBtn = new Button("Transfer");
 
         Label msg = new Label();
+        Button statementBtn = new Button("View statement");
         Button logout = new Button("Logout");
+
+        statementBtn.setOnAction(e -> new StatementView(stage, account).show());
 
         depositBtn.setOnAction(e -> {
             Double amt = parse(depositAmt.getText());
@@ -106,7 +109,8 @@ public class DashboardView {
         HBox top = new HBox(welcome);
         top.setAlignment(Pos.CENTER_LEFT);
 
-        VBox root = new VBox(15, top, balanceLabel, grid, msg, logout);
+        HBox footer = new HBox(10, statementBtn, logout);
+        VBox root = new VBox(15, top, balanceLabel, grid, msg, footer);
         root.setPadding(new Insets(25));
 
         stage.setScene(new Scene(root, 480, 400));
